@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cartinha de Férias - Teste</title>
+<style>
+  /* estilo mínimo e compatível com o exemplo */
+  body{font-family: Georgia, serif; background:#f4f4f4; padding:30px; display:flex; justify-content:center}
+  .form-container{background:#fff8dc;border:2px solid #d2b48c;padding:18px;border-radius:10px;max-width:520px;width:100%;box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+  input,textarea{width:100%;padding:10px;margin:8px 0;border:1px solid #d2b48c;border-radius:6px;background:#fffaf0}
+  .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+  button{background:#deb887;color:#fff;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+  button:hover{background:#c79c6e}
+  /* carta */
+  .carta{display:block;background:#fff8dc;border:2px solid #d2b48c;border-radius:10px;padding:22px;margin-top:18px;max-width:520px}
+  .hidden{display:none !important}
+  .assinatura{text-align:right;margin-top:18px;font-style:italic}
+  .rodape-ferias{text-align:center;margin-top:12px;color:#a67c52;font-style:italic}
+</style>
+</head>
+<body>
+
+<div>
+  <div class="form-container">
+    <h2>Escreva sua cartinha</h2>
+    <input id="nome" type="text" placeholder="Seu nome"/>
+    <textarea id="relato" placeholder="Conte suas férias..." rows="6"></textarea>
+    <div class="actions">
+      <button id="limpar">Limpar tudo</button>
+      <button id="enviar">Enviar</button>
+      <button id="editar">Editar</button>
+    </div>
+  </div>
+
+  <div id="carta" class="carta hidden">
+    <div id="mensagem"></div>
+    <div class="assinatura" id="assinatura"></div>
+    <div class="rodape-ferias">Férias</div>
+  </div>
+</div>
+
+<script>
+  const enviar = document.getElementById('enviar');
+  const limpar = document.getElementById('limpar');
+  const editar = document.getElementById('editar');
+  const nome = document.getElementById('nome');
+  const relato = document.getElementById('relato');
+  const carta = document.getElementById('carta');
+  const mensagem = document.getElementById('mensagem');
+  const assinatura = document.getElementById('assinatura');
+
+  enviar.addEventListener('click', function(e){
+    e.preventDefault();
+    const n = nome.value.trim();
+    const r = relato.value.trim();
+    if(!n || !r){ alert('Preencha nome e relato antes de enviar.'); return; }
+    mensagem.textContent = r;
+    assinatura.textContent = `— ${n}`;
+    carta.classList.remove('hidden');
+    // opcional: rolar pra carta
+    carta.scrollIntoView({behavior:'smooth'});
+  });
+
+  limpar.addEventListener('click', ()=>{
+    if(confirm('Limpar tudo?')){
+      nome.value=''; relato.value=''; carta.classList.add('hidden');
+    }
+  });
+</script>
+
+</body>
+</html>
